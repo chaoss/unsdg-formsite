@@ -1,6 +1,10 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 	<head>
 		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="UN SDG Form Site - Generate and manage sustainable development goals data">
+		<title>UN SDG Form Site</title>
 		<!-- USWDS not working -->
 		<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> -->
 		<!-- <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"> -->
@@ -52,16 +56,42 @@
 		</script>
 	</head>
 	<body>
-		<div id="form-header"></div>
+		<a href="#formio" class="skip-link">Skip to main content</a>
+		
+		<header id="form-header" role="banner"></header>
 
-		<div id="formio"></div>
+		<main id="main-content" role="main">
+			<div id="formio" aria-label="UN SDG Form"></div>
 
-		<div id="output">
-			<label for="json-result">Your Form Data </label>
-        	<textarea class="form-control" rows="10" id="json-result" readonly></textarea>
-			<button type="button" class="btn btn-outline" href="#" onclick="copyToClipboard(event)">Copy</button>
-			<button type="button" class="btn btn-outline" href="#" onclick="downloadFile(event)">Download</button>	
-			<button type="button" class="btn btn-outline" href="#" onclick="emailFile(event)">Email</button>
+			<section id="output" aria-label="Form Results">
+				<label for="json-result">Your Form Data</label>
+				<textarea class="form-control" rows="10" id="json-result" readonly aria-describedby="output-description"></textarea>
+				<p id="output-description" class="sr-only">Read-only textarea containing your form submission data in JSON format</p>
+				
+				<div class="button-group" role="group" aria-label="Form data actions">
+					<button type="button" class="btn btn-outline" onclick="copyToClipboard(event)" aria-label="Copy form data to clipboard">
+						<span class="btn-text">Copy</span>
+						<span class="btn-feedback" aria-live="polite"></span>
+					</button>
+					<button type="button" class="btn btn-outline" onclick="downloadFile(event)" aria-label="Download form data as JSON file">
+						<span class="btn-text">Download</span>
+						<span class="btn-feedback" aria-live="polite"></span>
+					</button>
+					<button type="button" class="btn btn-outline" onclick="emailFile(event)" aria-label="Email form data">
+						<span class="btn-text">Email</span>
+						<span class="btn-feedback" aria-live="polite"></span>
+					</button>
+				</div>
+			</section>
+		</main>
+		
+		<!-- Notification Modal for user feedback -->
+		<div id="notification-modal" class="notification-modal" role="alert" aria-live="assertive" aria-hidden="true">
+			<div class="notification-content">
+				<span class="notification-icon" aria-hidden="true"></span>
+				<span class="notification-message"></span>
+				<button class="notification-close" onclick="closeNotificationModal()" aria-label="Close notification">×</button>
+			</div>
 		</div>
 	</body>
 </html>
