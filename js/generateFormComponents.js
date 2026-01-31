@@ -1,19 +1,4 @@
-// Retrieves file and returns as json object
-async function retrieveFile(filePath) {
-	try {
-		const response = await fetch(filePath);
-
-		// Check if the response is OK (status code 200)
-		if (!response.ok) {
-			throw new Error("Network response was not ok");
-		}
-		// Return the parsed JSON content
-		return await response.json();
-	} catch (error) {
-		console.error("There was a problem with the fetch operation:", error);
-		return null;
-	}
-}
+// Note: retrieveFile function is defined in utils.js
 
 function transformArrayToOptions(arr) {
 	return arr.map((item) => ({
@@ -125,7 +110,6 @@ function createComponent(fieldName, fieldObject, requiredArray) {
 			};
 		case "radio":
 			var options = transformArrayToOptions(fieldObject.enum);
-			console.log("checking options here:", options);
 			return {
 				label: fieldName,
 				optionsLabelPosition: "right",
@@ -141,7 +125,6 @@ function createComponent(fieldName, fieldObject, requiredArray) {
 			};
 		case "selectboxes":
 			var options = transformArrayToOptions(fieldObject.items.enum);
-			console.log("checking options here:", options);
 			return {
 				label: fieldName,
 				optionsLabelPosition: "right",
@@ -264,8 +247,6 @@ function createAllComponents(schema, prefix = ""){
 		}
 
         for (const [key, value] of Object.entries(items)) {
-            
-			console.log("key at play:", key);
 			const fullKey = prefix ? `${prefix}.${key}` : key;
 
 			let fieldComponent = createComponent(key, value, requiredArray);
@@ -286,29 +267,59 @@ function createAllComponents(schema, prefix = ""){
 
 // Creates complete form based on input json schema
 async function createFormComponents() {
+	const context = 'createFormComponents';
 	let components = [];
 
-	const filePath = "schemas/input.json";
-	const jsonData = await retrieveFile(filePath);
-	console.log("JSON Data:", jsonData);
+	if (window.Logger) {
+		window.Logger.info(context, 'Starting form component creation');
+	}
 
-	createFormHeading(jsonData["title"], jsonData["description"]);
+	try {
+		const filePath = "schemas/input.json";
+		const jsonData = await retrieveFile(filePath);
+		
+		if (window.Logger) {
+			window.Logger.debug(context, 'JSON Data loaded', { title: jsonData?.title });
+		}
 
-	components = createAllComponents(jsonData);
+		if (!jsonData) {
+			throw new Error('Failed to load form schema data');
+		}
 
-	// Add submit button to form
-	components.push({
-		type: "button",
-		label: "Submit",
-		key: "submit",
-		disableOnInvalid: false,
-		input: true,
-		tableView: false,
-	});
+		createFormHeading(jsonData["title"], jsonData["description"]);
 
-	console.log(components);
+		components = createAllComponents(jsonData);
 
-	return components;
+		// Add submit button to form
+		components.push({
+			type: "button",
+			label: "Submit",
+			key: "submit",
+			disableOnInvalid: false,
+			input: true,
+			tableView: false,
+		});
+
+		if (window.Logger) {
+			window.Logger.info(context, `Form components created successfully`, { count: components.length });
+		}
+
+		return components;
+	} catch (error) {
+		if (window.ErrorHandler) {
+			window.ErrorHandler.handle(context, error, true);
+		} else {
+			console.error('Error creating form components:', error);
+		}
+		
+		// Return minimal components to prevent complete form failure
+		return [{
+			type: "htmlelement",
+			tag: "div",
+			className: "alert alert-warning",
+			content: "<strong>Notice:</strong> There was an issue loading the form. Please refresh the page or try again later."
+		}];
+	}
 }
 
 window.createFormComponents = createFormComponents;
