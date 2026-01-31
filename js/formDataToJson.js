@@ -1,18 +1,4 @@
-// Retrieves file and returns as json object
-async function retrieveFile(filePath) {
-	try {
-		const response = await fetch(filePath);
-
-		if (!response.ok) {
-			throw new Error("Network response was not ok");
-		}
-		// Returns file contents in a json format
-		return await response.json();
-	} catch (error) {
-		console.error("There was a problem with the fetch operation:", error);
-		return null;
-	}
-}
+// Note: retrieveFile function is defined in utils.js
 
 function isMultiSelect(obj) {
 	for (const key in obj) {
@@ -57,85 +43,174 @@ function populateObject(data, schema) {
 }
 
 async function populateUnsdgJson(data) {
+	const context = 'populateUnsdgJson';
 	const filePath = "schemas/input.json";
 
-	// Retrieves schema with fields in correct order
-	const schema = await retrieveFile(filePath);
-	let unsdgJson = {};
+	try {
+		// Retrieves schema with fields in correct order
+		const schema = await retrieveFile(filePath);
+		let unsdgJson = {};
 
-	// Populates fields with form data
-	if (schema) {
-		unsdgJson = populateObject(data, schema);
-	} else {
-		console.error("Failed to retrieve JSON data.");
+		// Populates fields with form data
+		if (schema) {
+			unsdgJson = populateObject(data, schema);
+			if (window.Logger) {
+				window.Logger.info(context, 'Successfully populated UNSDG JSON');
+			}
+		} else {
+			throw new Error("Failed to retrieve schema data");
+		}
+
+		return unsdgJson;
+	} catch (error) {
+		if (window.Logger) {
+			window.Logger.error(context, 'Failed to populate UNSDG JSON', error);
+		} else {
+			console.error("Failed to populate UNSDG JSON:", error);
+		}
+		return data; // Return original data as fallback
 	}
-
-	return unsdgJson;
 }
 
 // Creates code.json object
 async function createUnsdgJson(data) {
-	delete data.submit;
-	const jsonData = await populateUnsdgJson(data);
+	const context = 'createUnsdgJson';
+	
+	try {
+		if (window.Logger) {
+			window.Logger.info(context, 'Creating UNSDG JSON from form data');
+		}
 
-	const jsonString = JSON.stringify(jsonData, null, 2);
-	document.getElementById("json-result").value = jsonString;
+		delete data.submit;
+		const jsonData = await populateUnsdgJson(data);
+
+		const jsonString = JSON.stringify(jsonData, null, 2);
+		document.getElementById("json-result").value = jsonString;
+
+		if (window.Logger) {
+			window.Logger.info(context, 'UNSDG JSON created successfully');
+		}
+	} catch (error) {
+		if (window.ErrorHandler) {
+			window.ErrorHandler.handle(context, error, true);
+		} else {
+			console.error('Error creating UNSDG JSON:', error);
+		}
+	}
 }
 
 // Copies code.json to clipboard
 async function copyToClipboard(event){
+	const context = 'copyToClipboard';
 	event.preventDefault();
 
-	var textArea = document.getElementById("json-result");
-    textArea.select();
-	document.execCommand("copy")
+	try {
+		var textArea = document.getElementById("json-result");
+		
+		if (!textArea.value || textArea.value.trim() === '') {
+			throw new Error('No data to copy. Please submit the form first.');
+		}
+
+		textArea.select();
+		document.execCommand("copy");
+
+		if (window.Logger) {
+			window.Logger.info(context, 'Data copied to clipboard successfully');
+		}
+
+		if (window.ErrorHandler) {
+			window.ErrorHandler.showSuccess('Copied!', 'Data has been copied to clipboard.');
+		}
+	} catch (error) {
+		if (window.ErrorHandler) {
+			window.ErrorHandler.handle(context, error, true);
+		} else {
+			console.error('Error copying to clipboard:', error);
+		}
+	}
 }
 
 // Triggers email(mailtolink)
 async function emailFile(event) {
+	const context = 'emailFile';
 	event.preventDefault();
 
-	const codeJson = document.getElementById("json-result").value
-	const jsonObject = JSON.parse(codeJson);
-	
-    try {
-        const cleanData = {...jsonObject};
-        delete cleanData.submit;
+	try {
+		const codeJson = document.getElementById("json-result").value;
+		
+		if (!codeJson || codeJson.trim() === '') {
+			throw new Error('No data to email. Please submit the form first.');
+		}
 
-        const jsonString = JSON.stringify(cleanData, null, 2);
+		const jsonObject = JSON.parse(codeJson);
+		
+		const cleanData = {...jsonObject};
+		delete cleanData.submit;
 
-        const subject = "unsdg.json Generator Results";
-        const body = `Hello,\n\nHere are the unsdg.json results:\n\n${jsonString}\n\nThank you!`;
+		const jsonString = JSON.stringify(cleanData, null, 2);
 
-        const recipients = ["unsdg@chaoss.community"];
+		const subject = "unsdg.json Generator Results";
+		const body = `Hello,\n\nHere are the unsdg.json results:\n\n${jsonString}\n\nThank you!`;
 
-        const mailtoLink = `mailto:${recipients}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+		const recipients = ["unsdg@chaoss.community"];
 
-        window.location.href = mailtoLink;
+		const mailtoLink = `mailto:${recipients}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-        console.log("Email client opened");
-    } catch {
-        console.error("Error preparing email:", error);
-        showNotificationModal("Error preparing email. Please try again or copy the data manually.", 'error');
-    }
+		window.location.href = mailtoLink;
+
+		if (window.Logger) {
+			window.Logger.info(context, 'Email client opened successfully');
+		}
+	} catch (error) {
+		if (window.ErrorHandler) {
+			window.ErrorHandler.handle(context, error, true);
+		} else {
+			console.error("Error preparing email:", error);
+		}
+	}
 }
 
 // Triggers local file download
 async function downloadFile(event) {
+	const context = 'downloadFile';
 	event.preventDefault();
 
-	const codeJson = document.getElementById("json-result").value
-	const jsonObject = JSON.parse(codeJson);
-	const jsonString = JSON.stringify(jsonObject, null, 2);
-	const blob = new Blob([jsonString], { type: "application/json" });
+	try {
+		const codeJson = document.getElementById("json-result").value;
+		
+		if (!codeJson || codeJson.trim() === '') {
+			throw new Error('No data to download. Please submit the form first.');
+		}
 
-	// Create anchor element and create download link
-	const link = document.createElement("a");
-	link.href = URL.createObjectURL(blob);
-	link.download = "unsdg.json";
+		const jsonObject = JSON.parse(codeJson);
+		const jsonString = JSON.stringify(jsonObject, null, 2);
+		const blob = new Blob([jsonString], { type: "application/json" });
 
-	// Trigger the download
-	link.click();
+		// Create anchor element and create download link
+		const link = document.createElement("a");
+		link.href = URL.createObjectURL(blob);
+		link.download = "unsdg.json";
+
+		// Trigger the download
+		link.click();
+
+		// Clean up the URL object
+		URL.revokeObjectURL(link.href);
+
+		if (window.Logger) {
+			window.Logger.info(context, 'File downloaded successfully');
+		}
+
+		if (window.ErrorHandler) {
+			window.ErrorHandler.showSuccess('Downloaded!', 'File has been downloaded successfully.');
+		}
+	} catch (error) {
+		if (window.ErrorHandler) {
+			window.ErrorHandler.handle(context, error, true);
+		} else {
+			console.error('Error downloading file:', error);
+		}
+	}
 }
 
 window.downloadFile = downloadFile;

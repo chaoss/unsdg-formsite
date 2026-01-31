@@ -22,12 +22,28 @@
 		<script src="https://unpkg.com/formiojs@4.21.6/dist/formio.full.min.js"></script>
 		<link href="https://cdn.jsdelivr.net/npm/formiojs@4.21.6/dist/formio.full.min.css" rel="stylesheet">
 
+		<!-- Error handling and logging utilities -->
+		<script src="js/logger.js"></script>
+		<script src="js/errorHandler.js"></script>
+		<script src="js/utils.js"></script>
+
 		<!-- Render the form -->
 		<script src="js/generateFormComponents.js"></script>
 		<script src="js/formDataToJson.js"></script>
 		<script type="text/javascript">
+			// Initialize logger level (set to DEBUG for development)
+			if (window.Logger) {
+				// Uncomment the next line for development debugging
+				// window.Logger.setLevel(window.LogLevel.DEBUG);
+				window.Logger.info('App', 'Application starting...');
+			}
+
 			createFormComponents()
 				.then((components) => {
+					if (window.Logger) {
+						window.Logger.info('App', 'Creating Formio form instance');
+					}
+
 					Formio.createForm(document.getElementById("formio"), {
 						display: "form",
 						theme: "primary",
@@ -40,14 +56,49 @@
 						components: components,
 					}).then(function (form) {
 						window.formIOInstance = form;
+
+						if (window.Logger) {
+							window.Logger.info('App', 'Form created successfully');
+						}
+
 						form.on("submit", function (submission) {
-							console.log("form submission here:", submission);
+							if (window.Logger) {
+								window.Logger.info('App', 'Form submitted');
+							}
 							createUnsdgJson(submission.data);
 						});
+
+						form.on("error", function (errors) {
+							if (window.Logger) {
+								window.Logger.warn('App', 'Form validation errors', { errorCount: errors.length });
+							}
+						});
+
+						form.on("change", function (changed) {
+							if (window.Logger) {
+								window.Logger.debug('App', 'Form value changed', { component: changed.changed?.component?.key });
+							}
+						});
+					}).catch(function (formError) {
+						if (window.Logger) {
+							window.Logger.error('App', 'Error creating Formio form', formError);
+						}
+						if (window.ErrorHandler) {
+							window.ErrorHandler.handle('App', formError, true);
+						} else {
+							console.error("Error creating form:", formError);
+						}
 					});
 				})
 				.catch((error) => {
-					console.error("Error creating components:", error);
+					if (window.Logger) {
+						window.Logger.error('App', 'Error creating components', error);
+					}
+					if (window.ErrorHandler) {
+						window.ErrorHandler.handle('App', error, true);
+					} else {
+						console.error("Error creating components:", error);
+					}
 				});
 		</script>
 	</head>
