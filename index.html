@@ -1,6 +1,8 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 	<head>
 		<meta charset="utf-8">
+		<title>SDG Project Assessment Form</title>
 		<!-- USWDS not working -->
 		<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> -->
 		<!-- <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"> -->
@@ -25,7 +27,30 @@
 		<!-- Render the form -->
 		<script src="js/generateFormComponents.js"></script>
 		<script src="js/formDataToJson.js"></script>
+		<script src="js/metadataUpload.js"></script>
+	</head>
+	<body>
+		<div id="form-header"></div>
+
+		<!-- Metadata Upload Section -->
+		<div id="metadata-upload"></div>
+
+		<div id="formio"></div>
+
+		<div id="output">
+			<label for="json-result">Your Form Data </label>
+        	<textarea class="form-control" rows="10" id="json-result" readonly></textarea>
+			<button type="button" class="btn btn-outline" href="#" onclick="copyToClipboard(event)">Copy</button>
+			<button type="button" class="btn btn-outline" href="#" onclick="downloadFile(event)">Download</button>	
+			<button type="button" class="btn btn-outline" href="#" onclick="emailFile(event)">Email</button>
+		</div>
+
 		<script type="text/javascript">
+			// Initialize metadata upload component
+			document.addEventListener('DOMContentLoaded', function() {
+				initMetadataUpload();
+			});
+
 			createFormComponents()
 				.then((components) => {
 					Formio.createForm(document.getElementById("formio"), {
@@ -50,18 +75,5 @@
 					console.error("Error creating components:", error);
 				});
 		</script>
-	</head>
-	<body>
-		<div id="form-header"></div>
-
-		<div id="formio"></div>
-
-		<div id="output">
-			<label for="json-result">Your Form Data </label>
-        	<textarea class="form-control" rows="10" id="json-result" readonly></textarea>
-			<button type="button" class="btn btn-outline" href="#" onclick="copyToClipboard(event)">Copy</button>
-			<button type="button" class="btn btn-outline" href="#" onclick="downloadFile(event)">Download</button>	
-			<button type="button" class="btn btn-outline" href="#" onclick="emailFile(event)">Email</button>
-		</div>
 	</body>
 </html>
