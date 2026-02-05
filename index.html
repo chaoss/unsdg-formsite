@@ -25,6 +25,7 @@
 		<!-- Render the form -->
 		<script src="js/generateFormComponents.js"></script>
 		<script src="js/formDataToJson.js"></script>
+		<script src="js/sdgComparisonModule.js"></script>
 		<script type="text/javascript">
 			createFormComponents()
 				.then((components) => {
@@ -62,6 +63,16 @@
 			<button type="button" class="btn btn-outline" href="#" onclick="copyToClipboard(event)">Copy</button>
 			<button type="button" class="btn btn-outline" href="#" onclick="downloadFile(event)">Download</button>	
 			<button type="button" class="btn btn-outline" href="#" onclick="emailFile(event)">Email</button>
+		</div>
+
+		<div id="comparison-output">
+			<h3>SDG Comparison Analysis</h3>
+			<p>Compare your project metadata against official UN SDG indicators to evaluate your project's impact on development goals.</p>
+			<button type="button" class="btn btn-primary" onclick="triggerComparison()">Generate SDG Comparison</button>
+			<label for="comparison-result">Comparison Result (JSON)</label>
+        	<textarea class="form-control" rows="15" id="comparison-result" readonly placeholder="Click 'Generate SDG Comparison' to analyze your project against official UN SDG indicators..."></textarea>
+			<button type="button" class="btn btn-outline" href="#" onclick="copyComparisonToClipboard(event)">Copy Comparison</button>
+			<button type="button" class="btn btn-outline" href="#" onclick="downloadComparisonFile(event)">Download Comparison</button>
 		</div>
 	</body>
 </html>
