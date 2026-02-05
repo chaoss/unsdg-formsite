@@ -1,0 +1,265 @@
+{
+  "goals": {
+    "1": {
+      "code": "1",
+      "title": "No Poverty",
+      "description": "End poverty in all its forms everywhere",
+      "uri": "https://unstats.un.org/sdgs/goals/goal1"
+    },
+    "2": {
+      "code": "2",
+      "title": "Zero Hunger",
+      "description": "End hunger, achieve food security and improved nutrition and promote sustainable agriculture",
+      "uri": "https://unstats.un.org/sdgs/goals/goal2"
+    },
+    "3": {
+      "code": "3",
+      "title": "Good Health and Well-being",
+      "description": "Ensure healthy lives and promote well-being for all at all ages",
+      "uri": "https://unstats.un.org/sdgs/goals/goal3"
+    },
+    "4": {
+      "code": "4",
+      "title": "Quality Education",
+      "description": "Ensure inclusive and equitable quality education and promote lifelong learning opportunities for all",
+      "uri": "https://unstats.un.org/sdgs/goals/goal4"
+    },
+    "5": {
+      "code": "5",
+      "title": "Gender Equality",
+      "description": "Achieve gender equality and empower all women and girls",
+      "uri": "https://unstats.un.org/sdgs/goals/goal5"
+    },
+    "6": {
+      "code": "6",
+      "title": "Clean Water and Sanitation",
+      "description": "Ensure availability and sustainable management of water and sanitation for all",
+      "uri": "https://unstats.un.org/sdgs/goals/goal6"
+    },
+    "7": {
+      "code": "7",
+      "title": "Affordable and Clean Energy",
+      "description": "Ensure access to affordable, reliable, sustainable and modern energy for all",
+      "uri": "https://unstats.un.org/sdgs/goals/goal7"
+    },
+    "8": {
+      "code": "8",
+      "title": "Decent Work and Economic Growth",
+      "description": "Promote sustained, inclusive and sustainable economic growth, full and productive employment and decent work for all",
+      "uri": "https://unstats.un.org/sdgs/goals/goal8"
+    },
+    "9": {
+      "code": "9",
+      "title": "Industry, Innovation and Infrastructure",
+      "description": "Build resilient infrastructure, promote inclusive and sustainable industrialization and foster innovation",
+      "uri": "https://unstats.un.org/sdgs/goals/goal9"
+    },
+    "10": {
+      "code": "10",
+      "title": "Reduced Inequalities",
+      "description": "Reduce inequality within and among countries",
+      "uri": "https://unstats.un.org/sdgs/goals/goal10"
+    },
+    "11": {
+      "code": "11",
+      "title": "Sustainable Cities and Communities",
+      "description": "Make cities and human settlements inclusive, safe, resilient and sustainable",
+      "uri": "https://unstats.un.org/sdgs/goals/goal11"
+    },
+    "12": {
+      "code": "12",
+      "title": "Responsible Consumption and Production",
+      "description": "Ensure sustainable consumption and production patterns",
+      "uri": "https://unstats.un.org/sdgs/goals/goal12"
+    },
+    "13": {
+      "code": "13",
+      "title": "Climate Action",
+      "description": "Take urgent action to combat climate change and its impacts",
+      "uri": "https://unstats.un.org/sdgs/goals/goal13"
+    },
+    "14": {
+      "code": "14",
+      "title": "Life Below Water",
+      "description": "Conserve and sustainably use the oceans, seas and marine resources for sustainable development",
+      "uri": "https://unstats.un.org/sdgs/goals/goal14"
+    },
+    "15": {
+      "code": "15",
+      "title": "Life on Land",
+      "description": "Protect, restore and promote sustainable use of terrestrial ecosystems, sustainably manage forests, combat desertification, and halt and reverse land degradation and halt biodiversity loss",
+      "uri": "https://unstats.un.org/sdgs/goals/goal15"
+    },
+    "16": {
+      "code": "16",
+      "title": "Peace, Justice and Strong Institutions",
+      "description": "Promote peaceful and inclusive societies for sustainable development, provide access to justice for all and build effective, accountable and inclusive institutions at all levels",
+      "uri": "https://unstats.un.org/sdgs/goals/goal16"
+    },
+    "17": {
+      "code": "17",
+      "title": "Partnerships for the Goals",
+      "description": "Strengthen the means of implementation and revitalize the Global Partnership for Sustainable Development",
+      "uri": "https://unstats.un.org/sdgs/goals/goal17"
+    }
+  },
+  "targets": {
+    "1.1": {
+      "code": "1.1",
+      "title": "Eradicate extreme poverty",
+      "description": "By 2030, eradicate extreme poverty for all people everywhere, currently measured as people living on less than $1.25 a day",
+      "goalCode": "1"
+    },
+    "1.2": {
+      "code": "1.2",
+      "title": "Reduce poverty by at least 50%",
+      "description": "By 2030, reduce at least by half the proportion of men, women and children of all ages living in poverty in all its dimensions according to national definitions",
+      "goalCode": "1"
+    },
+    "1.3": {
+      "code": "1.3",
+      "title": "Implement social protection systems",
+      "description": "Implement nationally appropriate social protection systems and measures for all, including floors, and by 2030 achieve substantial coverage of the poor and the vulnerable",
+      "goalCode": "1"
+    },
+    "1.4": {
+      "code": "1.4",
+      "title": "Equal rights to ownership, basic services, technology and economic resources",
+      "description": "By 2030, ensure that all men and women, in particular the poor and the vulnerable, have equal rights to economic resources, as well as access to basic services, ownership and control over land and other forms of property, inheritance, natural resources, appropriate new technology and financial services, including microfinance",
+      "goalCode": "1"
+    },
+    "1.5": {
+      "code": "1.5",
+      "title": "Build resilience to environmental, economic and social disasters",
+      "description": "By 2030, build the resilience of the poor and those in vulnerable situations and reduce their exposure and vulnerability to climate-related extreme events and other economic, social and environmental shocks and disasters",
+      "goalCode": "1"
+    },
+    "1.a": {
+      "code": "1.a",
+      "title": "Mobilize resources to implement policies to end poverty",
+      "description": "Ensure significant mobilization of resources from a variety of sources, including through enhanced development cooperation, in order to provide adequate and predictable means for developing countries, in particular least developed countries, to implement programmes and policies to end poverty in all its dimensions",
+      "goalCode": "1"
+    },
+    "1.b": {
+      "code": "1.b",
+      "title": "Create pro-poor and gender-sensitive policy frameworks",
+      "description": "Create sound policy frameworks at the national, regional and international levels, based on pro-poor and gender-sensitive development strategies, to support accelerated investment in poverty eradication actions",
+      "goalCode": "1"
+    },
+    "2.1": {
+      "code": "2.1",
+      "title": "Universal access to safe and nutritious food",
+      "description": "By 2030, end hunger and ensure access by all people, in particular the poor and people in vulnerable situations, including infants, to safe, nutritious and sufficient food all year round",
+      "goalCode": "2"
+    },
+    "2.2": {
+      "code": "2.2",
+      "title": "End all forms of malnutrition",
+      "description": "By 2030, end all forms of malnutrition, including achieving, by 2025, the internationally agreed targets on stunting and wasting in children under 5 years of age, and address the nutritional needs of adolescent girls, pregnant and lactating women and older persons",
+      "goalCode": "2"
+    },
+    "2.3": {
+      "code": "2.3",
+      "title": "Double the productivity and incomes of small-scale food producers",
+      "description": "By 2030, double the agricultural productivity and incomes of small-scale food producers, in particular women, indigenous peoples, family farmers, pastoralists and fishers, including through secure and equal access to land, other productive resources and inputs, knowledge, financial services, markets and opportunities for value addition and non-farm employment",
+      "goalCode": "2"
+    },
+    "2.4": {
+      "code": "2.4",
+      "title": "Sustainable food production and resilient agricultural practices",
+      "description": "By 2030, ensure sustainable food production systems and implement resilient agricultural practices that increase productivity and production, that help maintain ecosystems, that strengthen capacity for adaptation to climate change, extreme weather, drought, flooding and other disasters and that progressively improve land and soil quality",
+      "goalCode": "2"
+    },
+    "2.5": {
+      "code": "2.5",
+      "title": "Maintain the genetic diversity in food production",
+      "description": "By 2020, maintain the genetic diversity of seeds, cultivated plants and farmed and domesticated animals and their related wild species, including through soundly managed and diversified seed and plant banks at the national, regional and international levels, and promote access to and fair and equitable sharing of benefits arising from the utilization of genetic resources and associated traditional knowledge, as internationally agreed",
+      "goalCode": "2"
+    },
+    "2.a": {
+      "code": "2.a",
+      "title": "Invest in rural infrastructure, agricultural research, technology and gene banks",
+      "description": "Increase investment, including through enhanced international cooperation, in rural infrastructure, agricultural research and extension services, technology development and plant and livestock gene banks in order to enhance agricultural productive capacity in developing countries, in particular least developed countries",
+      "goalCode": "2"
+    },
+    "2.b": {
+      "code": "2.b",
+      "title": "Prevent agricultural trade restrictions, market distortions and export subsidies",
+      "description": "Correct and prevent trade restrictions and distortions in world agricultural markets, including through the parallel elimination of all forms of agricultural export subsidies and all export measures with equivalent effect, in accordance with the mandate of the Doha Development Round",
+      "goalCode": "2"
+    },
+    "2.c": {
+      "code": "2.c",
+      "title": "Ensure stable food commodity markets and timely access to information",
+      "description": "Adopt measures to ensure the proper functioning of food commodity markets and their derivatives and facilitate timely access to market information, including on food reserves, in order to help limit extreme food price volatility",
+      "goalCode": "2"
+    },
+    "3.1": {
+      "code": "3.1",
+      "title": "Reduce maternal mortality",
+      "description": "By 2030, reduce the global maternal mortality ratio to less than 70 per 100,000 live births",
+      "goalCode": "3"
+    },
+    "3.2": {
+      "code": "3.2",
+      "title": "End all preventable deaths under 5 years of age",
+      "description": "By 2030, end preventable deaths of newborns and children under 5 years of age, with all countries aiming to reduce neonatal mortality to at least as low as 12 per 1,000 live births and under-5 mortality to at least as low as 25 per 1,000 live births",
+      "goalCode": "3"
+    },
+    "3.3": {
+      "code": "3.3",
+      "title": "Fight communicable diseases",
+      "description": "By 2030, end the epidemics of AIDS, tuberculosis, malaria and neglected tropical diseases and combat hepatitis, water-borne diseases and other communicable diseases",
+      "goalCode": "3"
+    },
+    "3.4": {
+      "code": "3.4",
+      "title": "Reduce mortality from non-communicable diseases and promote mental health",
+      "description": "By 2030, reduce by one third premature mortality from non-communicable diseases through prevention and treatment and promote mental health and well-being",
+      "goalCode": "3"
+    },
+    "3.5": {
+      "code": "3.5",
+      "title": "Prevent and treat substance abuse",
+      "description": "Strengthen the prevention and treatment of substance abuse, including narcotic drug abuse and harmful use of alcohol",
+      "goalCode": "3"
+    },
+    "3.6": {
+      "code": "3.6",
+      "title": "Reduce road injuries and deaths",
+      "description": "By 2020, halve the number of global deaths and injuries from road traffic accidents",
+      "goalCode": "3"
+    },
+    "3.7": {
+      "code": "3.7",
+      "title": "Universal access to sexual and reproductive care, family planning and education",
+      "description": "By 2030, ensure universal access to sexual and reproductive health-care services, including for family planning, information and education, and the integration of reproductive health into national strategies and programmes",
+      "goalCode": "3"
+    },
+    "3.8": {
+      "code": "3.8",
+      "title": "Achieve universal health coverage",
+      "description": "Achieve universal health coverage, including financial risk protection, access to quality essential health-care services and access to safe, effective, quality and affordable essential medicines and vaccines for all",
+      "goalCode": "3"
+    },
+    "11.5": {
+      "code": "11.5",
+      "title": "Reduce the adverse effects of natural disasters",
+      "description": "By 2030, significantly reduce the number of deaths and the number of people affected and substantially decrease the direct economic losses relative to global gross domestic product caused by disasters, including water-related disasters, with a focus on protecting the poor and people in vulnerable situations",
+      "goalCode": "11"
+    },
+    "13.1": {
+      "code": "13.1",
+      "title": "Strengthen resilience and adaptive capacity to climate-related disasters",
+      "description": "Strengthen resilience and adaptive capacity to climate-related hazards and natural disasters in all countries",
+      "goalCode": "13"
+    }
+  },
+  "indicators": {},
+  "metadata": {
+    "source": "UN Sustainable Development Goals",
+    "version": "2024",
+    "lastUpdated": "2024-01-01",
+    "note": "This is a subset of indicators. For complete data, the API is used."
+  }
+}
